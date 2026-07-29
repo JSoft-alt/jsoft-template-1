@@ -9,7 +9,7 @@ import { useRef } from "react"
 import { Cite } from "@/components/atlas/cite"
 import { HeroPixelField } from "@/components/landing/hero-pixel-field"
 
-/** Artistic asymmetry hero — Water Atlas home */
+/** Full-viewport hero — edge-to-edge, no framed shell */
 export function Hero() {
   const root = useRef<HTMLElement>(null)
 
@@ -33,21 +33,37 @@ export function Hero() {
     <section
       ref={root}
       id="top"
-      className="relative z-20 flex min-h-svh items-center overflow-hidden px-5 pb-24 pt-28 md:px-8 md:pb-32 md:pt-32"
+      className="relative z-20 flex min-h-svh w-full items-end overflow-hidden md:items-center"
     >
+      {/* Full-bleed photographic layer — no border / rounded frame */}
+      <div className="absolute inset-0">
+        <Image
+          src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=2400&q=80"
+          alt=""
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-[#061018]/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#061018] via-[#061018]/75 to-[#061018]/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#061018] via-transparent to-[#061018]/50" />
+        <div className="absolute inset-0 bg-cyan-600/10 mix-blend-soft-light" />
+      </div>
+
       <HeroPixelField />
 
-      <div className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-6">
+      <div className="relative z-20 flex min-h-svh w-full flex-col justify-end px-5 pb-16 pt-28 md:justify-center md:px-10 md:pb-24 md:pt-32 lg:px-14 xl:px-20">
+        <div className="w-full max-w-3xl">
           <h1
             data-hero-reveal
-            className="max-w-xl text-[clamp(2.5rem,5vw,4rem)] font-medium leading-[1.06] tracking-tight text-white text-balance"
+            className="text-[clamp(2.75rem,6vw,5rem)] font-medium leading-[1.04] tracking-tight text-white text-balance"
           >
             Earth’s water, mapped as a system
           </h1>
           <p
             data-hero-reveal
-            className="mt-6 max-w-md text-base leading-relaxed text-white/55"
+            className="mt-6 max-w-lg text-base leading-relaxed text-white/60 md:text-lg"
           >
             Water Atlas is an educational guide to the water cycle, oceans,
             freshwater, climate links, and how people use water—built with cited
@@ -68,32 +84,17 @@ export function Hero() {
             </Link>
             <Link
               href="/library"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 px-7 text-sm text-white hover:border-cyan-200/30"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-white/20 bg-white/5 px-7 text-sm text-white backdrop-blur-sm hover:border-cyan-200/35 hover:bg-white/10"
             >
               Open the library
             </Link>
           </div>
-        </div>
-
-        <div data-hero-reveal className="lg:col-span-6">
-          <div className="relative aspect-[5/6] overflow-hidden rounded-[1.75rem] border border-cyan-200/15 lg:ml-auto lg:max-w-md">
-            <Image
-              src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1200&q=80"
-              alt="Deep blue ocean surface with gentle waves"
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 420px"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#061018] via-[#061018]/40 to-transparent" />
-            <div className="absolute inset-0 bg-cyan-600/15 mix-blend-soft-light" />
-            <div className="absolute bottom-0 p-6">
-              <p className="text-[11px] tracking-[0.16em] text-cyan-100/50 uppercase">
-                About 71% of Earth’s surface
-              </p>
-              <p className="mt-2 text-lg text-white">is ocean</p>
-              <Cite ids={["noaa-ocean-coverage"]} />
-            </div>
+          <div data-hero-reveal className="mt-12 border-t border-white/10 pt-6">
+            <p className="text-[11px] tracking-[0.16em] text-cyan-100/55 uppercase">
+              About 71% of Earth’s surface
+            </p>
+            <p className="mt-2 text-lg text-white">is ocean</p>
+            <Cite ids={["noaa-ocean-coverage"]} />
           </div>
         </div>
       </div>

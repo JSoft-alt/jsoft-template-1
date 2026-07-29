@@ -42,7 +42,7 @@ export default function RootLayout({
       className={cn("dark antialiased", geist.variable, geistMono.variable)}
       suppressHydrationWarning
     >
-      <body className="min-h-svh bg-background font-sans text-foreground">
+      <body className="min-h-svh w-full max-w-none overflow-x-hidden bg-background font-sans text-foreground">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <SiteShell>{children}</SiteShell>
         </ThemeProvider>

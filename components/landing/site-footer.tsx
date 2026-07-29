@@ -18,8 +18,8 @@ const legal = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 border-t border-white/[0.06] px-5 pb-12 pt-14 md:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:justify-between">
+    <footer className="relative z-10 w-full border-t border-white/[0.06] px-5 pb-12 pt-14 md:px-10 lg:px-14 xl:px-20">
+      <div className="flex w-full flex-col gap-10 md:flex-row md:justify-between">
         <div>
           <p className="text-sm font-medium text-white">Water Atlas</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/40">
@@ -59,7 +59,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-2 border-t border-white/[0.05] pt-8 text-xs text-white/30 sm:flex-row sm:justify-between">
+      <div className="mt-12 flex w-full flex-col gap-2 border-t border-white/[0.05] pt-8 text-xs text-white/30 sm:flex-row sm:justify-between">
         <p>© {new Date().getFullYear()} Water Atlas · by JSoft</p>
         <p>Cited sources · educational demo</p>
       </div>

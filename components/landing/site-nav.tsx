@@ -41,15 +41,20 @@ export function SiteNav() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-4 md:px-6 md:pt-5">
+    <header className="fixed inset-x-0 top-0 z-50 w-full">
+      <div
+        className={cn(
+          "flex w-full items-center justify-between gap-3 px-5 pt-4 transition-colors duration-500 md:px-10 md:pt-5 lg:px-14 xl:px-20",
+          scrolled ? "bg-[#061018]/75 pb-3 backdrop-blur-xl" : "bg-transparent"
+        )}
+      >
         <Link
           href="/"
           className="relative z-50 flex shrink-0 items-center gap-2.5 text-sm font-medium tracking-tight text-white"
         >
           <span
             aria-hidden="true"
-            className="flex size-8 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-400/10"
+            className="flex size-8 items-center justify-center rounded-full bg-cyan-400/10"
           >
             <span className="size-2.5 rounded-full bg-gradient-to-br from-cyan-200 to-teal-400" />
           </span>
@@ -63,10 +68,8 @@ export function SiteNav() {
 
         <nav
           className={cn(
-            "hidden items-center gap-0.5 rounded-full border px-1 py-1 transition-all duration-500 xl:flex",
-            scrolled
-              ? "border-white/10 bg-[#061018]/80 backdrop-blur-xl"
-              : "border-transparent"
+            "hidden items-center gap-0.5 px-1 py-1 transition-all duration-500 xl:flex",
+            scrolled ? "bg-transparent" : "bg-transparent"
           )}
           aria-label="Primary"
         >
@@ -99,7 +102,7 @@ export function SiteNav() {
           </Link>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white xl:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full bg-white/[0.06] text-white xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
