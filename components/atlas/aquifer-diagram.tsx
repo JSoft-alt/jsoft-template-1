@@ -16,7 +16,7 @@ export function AquiferDiagram() {
             Unsaturated zone
           </text>
           <rect x="0" y="105" width="400" height="70" fill="oklch(0.45 0.08 220 / 0.35)" />
-          <text x="12" y="145" className="fill-cyan-100/70 text-[11px]">
+          <text x="12" y="145" className="fill-[#102818]/70 text-[11px]">
             Saturated aquifer (pore spaces filled)
           </text>
           <rect x="0" y="175" width="400" height="45" fill="oklch(0.25 0.02 250 / 0.5)" />
@@ -32,12 +32,12 @@ export function AquiferDiagram() {
             strokeWidth="1"
             strokeDasharray="4 3"
           />
-          <text x="280" y="100" className="fill-cyan-100/60 text-[10px]">
+          <text x="280" y="100" className="fill-[#102818]/60 text-[10px]">
             Water table
           </text>
         </svg>
       </div>
-      <p className="mt-4 text-sm leading-relaxed text-white/50">
+      <p className="mt-4 text-sm leading-relaxed text-[#071009]/55">
         Groundwater fills spaces in soil and rock. An aquifer can store and move
         usable amounts of that water. The dashed line marks a simplified water
         table—the top of the saturated zone.
@@ -49,7 +49,7 @@ export function AquiferDiagram() {
 
 export function MoleculeDiagram() {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#08141c] p-8">
+    <div className="flex flex-col items-center gap-4 rounded-2xl border border-[#071009]/08 bg-[#08141c] p-8">
       <svg viewBox="0 0 200 120" className="h-28 w-auto" aria-hidden="true">
         <circle cx="100" cy="70" r="28" fill="oklch(0.55 0.12 25 / 0.85)" />
         <text x="100" y="75" textAnchor="middle" className="fill-white text-[14px] font-medium">
@@ -66,7 +66,7 @@ export function MoleculeDiagram() {
         <line x1="78" y1="55" x2="65" y2="48" stroke="white" strokeWidth="2" opacity="0.5" />
         <line x1="122" y1="55" x2="135" y2="48" stroke="white" strokeWidth="2" opacity="0.5" />
       </svg>
-      <p className="max-w-sm text-center text-sm text-white/50">
+      <p className="max-w-sm text-center text-sm text-[#071009]/55">
         Water (H₂O) has a bent molecular shape. The oxygen side carries a slight
         negative charge and the hydrogen side a slight positive charge, which
         supports hydrogen bonding and many of water’s unusual properties.

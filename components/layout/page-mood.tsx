@@ -1,18 +1,18 @@
 import { cn } from "@/lib/utils"
 
 const moods = {
-  cobalt: "from-transparent via-blue-950/40 to-[#0a1628]",
-  moss: "from-transparent via-amber-950/35 to-[#12180f]",
-  teal: "from-transparent via-teal-950/40 to-[#0a1a1c]",
-  plum: "from-transparent via-purple-950/40 to-[#140f1c]",
-  graphite: "from-transparent via-zinc-800/30 to-[#101218]",
-  amber: "from-transparent via-orange-950/30 to-[#1a140e]",
-  violet: "from-transparent via-violet-950/35 to-[#120f1a]",
+  cobalt: "from-transparent via-[#102818]/08 to-[#f4f1ea]",
+  moss: "from-transparent via-[#183f24]/10 to-[#f4f1ea]",
+  teal: "from-transparent via-[#102818]/08 to-[#f4f1ea]",
+  plum: "from-transparent via-[#102818]/06 to-[#f4f1ea]",
+  graphite: "from-transparent via-[#071009]/05 to-[#f4f1ea]",
+  amber: "from-transparent via-[#ffe779]/15 to-[#f4f1ea]",
+  violet: "from-transparent via-[#102818]/06 to-[#f4f1ea]",
 } as const
 
 export type PageMood = keyof typeof moods
 
-/** Quiet closing atmosphere — not a giant disconnected gradient. */
+/** Quiet closing atmosphere — cream field fade */
 export function PageMood({
   mood,
   className,
@@ -24,7 +24,7 @@ export function PageMood({
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none relative z-[1] -mb-px h-48 w-full bg-gradient-to-b md:h-64",
+        "pointer-events-none relative z-[1] -mb-px h-32 w-full bg-gradient-to-b md:h-48",
         moods[mood],
         className
       )}

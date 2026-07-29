@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { Icon } from "@iconify/react"
 import { Menu, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -21,7 +22,7 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export function SiteNav() {
+export function SiteNav({ ready = true }: { ready?: boolean }) {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -41,36 +42,31 @@ export function SiteNav() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 w-full">
+    <header
+      data-enter
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 w-full transition-opacity duration-500",
+        ready ? "opacity-100" : "opacity-0"
+      )}
+    >
       <div
         className={cn(
-          "flex w-full items-center justify-between gap-3 px-5 pt-4 transition-colors duration-500 md:px-10 md:pt-5 lg:px-14 xl:px-20",
-          scrolled ? "bg-[#061018]/75 pb-3 backdrop-blur-xl" : "bg-transparent"
+          "flex w-full items-center justify-between gap-3 px-5 py-4 transition-all duration-500 md:px-10 lg:px-14 xl:px-20",
+          scrolled
+            ? "border-b border-[#071009]/08 bg-[#f4f1ea]/85 backdrop-blur-md"
+            : "bg-transparent"
         )}
       >
         <Link
           href="/"
-          className="relative z-50 flex shrink-0 items-center gap-2.5 text-sm font-medium tracking-tight text-white"
+          className="relative z-50 flex shrink-0 items-center gap-2 text-sm font-semibold text-[#071009]"
         >
-          <span
-            aria-hidden="true"
-            className="flex size-8 items-center justify-center rounded-full bg-cyan-400/10"
-          >
-            <span className="size-2.5 rounded-full bg-gradient-to-br from-cyan-200 to-teal-400" />
-          </span>
-          <span>
-            Water Atlas
-            <span className="ml-2 hidden text-[11px] font-normal text-white/35 lg:inline">
-              by JSoft
-            </span>
-          </span>
+          <Icon icon="solar:star-linear" className="size-5" />
+          Water&nbsp;Atlas
         </Link>
 
         <nav
-          className={cn(
-            "hidden items-center gap-0.5 px-1 py-1 transition-all duration-500 xl:flex",
-            scrolled ? "bg-transparent" : "bg-transparent"
-          )}
+          className="hidden items-center gap-1 xl:flex"
           aria-label="Primary"
         >
           {links.map((link) => {
@@ -81,10 +77,10 @@ export function SiteNav() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-2.5 py-1.5 text-sm transition-colors",
+                  "rounded-full px-3 py-1.5 text-sm font-semibold transition-colors",
                   active
-                    ? "bg-white/[0.08] text-white"
-                    : "text-white/55 hover:text-white"
+                    ? "capsule-tab-active text-[#071009]"
+                    : "text-[#071009]/55 hover:text-[#071009]"
                 )}
               >
                 {link.label}
@@ -96,13 +92,13 @@ export function SiteNav() {
         <div className="relative z-50 flex items-center gap-2">
           <Link
             href="/about"
-            className="hidden text-sm text-white/50 hover:text-white sm:inline"
+            className="hidden rounded-full border border-[#071009]/15 bg-white/50 px-4 py-2 text-xs font-semibold text-[#071009] backdrop-blur-md sm:inline"
           >
             About
           </Link>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full bg-white/[0.06] text-white xl:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-[#071009]/12 bg-white/40 text-[#071009] backdrop-blur-md xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -116,7 +112,7 @@ export function SiteNav() {
       <div
         id="mobile-nav"
         className={cn(
-          "fixed inset-0 z-40 bg-[#061018]/96 backdrop-blur-2xl transition-opacity duration-300 xl:hidden",
+          "fixed inset-0 z-40 bg-[#f4f1ea]/96 backdrop-blur-2xl transition-opacity duration-300 xl:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         )}
       >
@@ -126,7 +122,7 @@ export function SiteNav() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="border-b border-white/[0.06] py-4 text-2xl font-medium text-white"
+              className="border-b border-[#071009]/10 py-4 text-2xl font-semibold text-[#071009]"
             >
               {link.label}
             </Link>
@@ -134,7 +130,7 @@ export function SiteNav() {
           <Link
             href="/about"
             onClick={() => setOpen(false)}
-            className="border-b border-white/[0.06] py-4 text-2xl font-medium text-white/70"
+            className="border-b border-[#071009]/10 py-4 text-2xl font-semibold text-[#071009]/60"
           >
             About
           </Link>

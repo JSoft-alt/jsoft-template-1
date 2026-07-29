@@ -22,7 +22,7 @@ export default function ClimatePage() {
       />
       <div className="relative z-10 space-y-20 px-5 pb-24 md:px-8 md:pb-36">
         <div className="mx-auto max-w-6xl">
-          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-white/10">
+          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-[#071009]/10">
             <Image
               src="https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=1600&q=80"
               alt="Icebergs in cold water"
@@ -30,7 +30,7 @@ export default function ClimatePage() {
               className="object-cover"
               sizes="100vw"
             />
-            <div className="absolute inset-0 bg-[#061018]/40" />
+            <div className="absolute inset-0 bg-[#102818]/40" />
           </div>
           <Prose className="mt-12">
             <p>
@@ -50,13 +50,13 @@ export default function ClimatePage() {
         </div>
 
         <div className="mx-auto max-w-6xl">
-          <h2 className="mb-4 text-2xl font-medium text-white">
+          <h2 className="mb-4 text-2xl font-medium text-[#071009]">
             Sea level change (demo interaction)
           </h2>
           <Panel>
             <SeaLevelChart />
           </Panel>
-          <p className="mt-4 max-w-2xl text-sm text-white/45">
+          <p className="mt-4 max-w-2xl text-sm text-[#071009]/50">
             Regional sea-level change can differ from the global mean because of
             currents, land motion, and gravity changes. Always check local
             assessments for planning.
@@ -64,8 +64,8 @@ export default function ClimatePage() {
         </div>
 
         <div className="mx-auto max-w-3xl space-y-6">
-          <h2 className="text-2xl font-medium text-white">Extremes</h2>
-          <p className="text-sm leading-relaxed text-white/50">
+          <h2 className="text-2xl font-medium text-[#071009]">Extremes</h2>
+          <p className="text-sm leading-relaxed text-[#071009]/55">
             A warmer atmosphere can hold more water vapor, which influences heavy
             precipitation potential. Drought risk depends on precipitation,
             temperature, soils, snowpack, and human water use. NOAA’s Drought.gov

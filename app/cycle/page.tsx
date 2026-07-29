@@ -23,7 +23,7 @@ export default function CyclePage() {
 
       <div className="relative z-10 px-5 pb-16 md:px-8">
         <div className="mx-auto max-w-6xl">
-          <div className="relative mb-16 aspect-[21/9] overflow-hidden rounded-2xl border border-white/10">
+          <div className="relative mb-16 aspect-[21/9] overflow-hidden rounded-2xl border border-[#071009]/10">
             <Image
               src="https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1600&q=80"
               alt="Clouds over a bright sky and distant landscape"
@@ -31,7 +31,7 @@ export default function CyclePage() {
               className="object-cover"
               sizes="100vw"
             />
-            <div className="absolute inset-0 bg-[#061018]/35" />
+            <div className="absolute inset-0 bg-[#102818]/35" />
           </div>
 
           <Prose className="mb-16">
@@ -44,7 +44,7 @@ export default function CyclePage() {
             <Cite ids={["usgs-water-cycle", "nasa-water-cycle"]} />
           </Prose>
 
-          <h2 className="mb-8 text-2xl font-medium text-white">
+          <h2 className="mb-8 text-2xl font-medium text-[#071009]">
             Interactive cycle
           </h2>
           <Panel label="Hover or focus a process">
@@ -52,7 +52,7 @@ export default function CyclePage() {
           </Panel>
 
           <div className="mt-20">
-            <h2 className="mb-8 text-2xl font-medium text-white">
+            <h2 className="mb-8 text-2xl font-medium text-[#071009]">
               Journey of a water molecule
             </h2>
             <DropJourney />

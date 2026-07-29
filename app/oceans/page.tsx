@@ -23,7 +23,7 @@ export default function OceansPage() {
       />
       <div className="relative z-10 space-y-20 px-5 pb-24 md:px-8 md:pb-36">
         <div className="mx-auto max-w-6xl">
-          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-white/10">
+          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-[#071009]/10">
             <Image
               src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1600&q=80"
               alt="Open ocean surface"
@@ -31,7 +31,7 @@ export default function OceansPage() {
               className="object-cover"
               sizes="100vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#061018] via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#102818] via-transparent to-transparent" />
           </div>
           <Prose className="mt-12">
             <p>
@@ -50,14 +50,14 @@ export default function OceansPage() {
         </div>
 
         <div className="mx-auto max-w-6xl">
-          <h2 className="mb-8 text-2xl font-medium text-white">Depth zones</h2>
+          <h2 className="mb-8 text-2xl font-medium text-[#071009]">Depth zones</h2>
           <DepthZones />
         </div>
 
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-medium text-white">Salinity</h2>
-            <p className="mt-4 text-sm leading-relaxed text-white/50">
+            <h2 className="text-2xl font-medium text-[#071009]">Salinity</h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#071009]/55">
               Seawater is salty because dissolved ions from weathered rock and
               other sources accumulate in the ocean. Salinity varies with
               evaporation, precipitation, ice, and river inputs.
@@ -67,8 +67,8 @@ export default function OceansPage() {
             </div>
           </div>
           <div>
-            <h2 className="text-2xl font-medium text-white">Tides</h2>
-            <p className="mt-4 text-sm leading-relaxed text-white/50">
+            <h2 className="text-2xl font-medium text-[#071009]">Tides</h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#071009]/55">
               Tides are the periodic rise and fall of sea level caused mainly by
               the gravitational pull of the Moon and Sun, combined with Earth’s
               rotation. Local coast shape strongly changes the observed tide.
@@ -79,12 +79,12 @@ export default function OceansPage() {
                 {[40, 70, 55, 85, 60, 90, 50, 75].map((h, i) => (
                   <div
                     key={i}
-                    className="flex-1 rounded-t bg-cyan-400/40"
+                    className="flex-1 rounded-t bg-[#102818]/45"
                     style={{ height: `${h}%` }}
                   />
                 ))}
               </div>
-              <p className="mt-3 text-xs text-white/40">
+              <p className="mt-3 text-xs text-[#071009]/40">
                 Schematic only—not a station forecast.
               </p>
             </Panel>

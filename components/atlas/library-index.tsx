@@ -26,12 +26,12 @@ export function LibraryIndex() {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 border-b border-white/[0.07] pb-8 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#071009]/08 pb-8 sm:flex-row sm:items-end sm:justify-between">
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search terms"
-          className="h-11 w-full max-w-md rounded-full border border-white/12 bg-white/[0.04] px-4 text-sm text-white placeholder:text-white/30 outline-none focus:border-cyan-300/40"
+          className="h-11 w-full max-w-md rounded-full border border-[#071009]/12 bg-white/60 px-4 text-sm text-[#071009] placeholder:text-[#071009]/30 outline-none focus:border-[#183f24]/50"
         />
         <div className="flex flex-wrap gap-2">
           {tags.map((t) => (
@@ -43,7 +43,7 @@ export function LibraryIndex() {
                 "rounded-full px-3 py-1.5 text-xs capitalize",
                 tag === t
                   ? "bg-white text-zinc-950"
-                  : "border border-white/12 text-white/50"
+                  : "border border-[#071009]/12 text-[#071009]/55"
               )}
             >
               {t}
@@ -54,10 +54,10 @@ export function LibraryIndex() {
 
       {list.length === 0 ? (
         <div className="py-20 text-center">
-          <p className="text-sm text-white/50">No terms match that search.</p>
+          <p className="text-sm text-[#071009]/55">No terms match that search.</p>
           <button
             type="button"
-            className="mt-4 text-sm text-cyan-100/70 hover:underline"
+            className="mt-4 text-sm text-[#102818]/70 hover:underline"
             onClick={() => {
               setQ("")
               setTag("all")
@@ -71,24 +71,24 @@ export function LibraryIndex() {
           {list.map((g) => (
             <li key={g.id} className="py-6">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                <h2 className="text-lg font-medium text-white">{g.term}</h2>
+                <h2 className="text-lg font-medium text-[#071009]">{g.term}</h2>
                 {g.href ? (
                   <Link
                     href={g.href}
-                    className="text-xs text-cyan-100/60 hover:text-cyan-100"
+                    className="text-xs text-[#102818]/70 hover:text-[#102818]"
                   >
                     Open related chapter
                   </Link>
                 ) : null}
               </div>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/50">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#071009]/55">
                 {g.definition}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {g.tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] text-white/40"
+                    className="rounded-md border border-[#071009]/10 px-2 py-0.5 text-[11px] text-[#071009]/40"
                   >
                     {t}
                   </span>

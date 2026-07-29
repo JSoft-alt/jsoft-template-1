@@ -21,9 +21,9 @@ export default function LibraryPage() {
       <div className="relative z-10 px-5 pb-20 md:px-8 md:pb-28">
         <div className="mx-auto max-w-3xl">
           <LibraryIndex />
-          <div className="mt-20 border-t border-white/[0.07] pt-12">
-            <h2 className="text-xl font-medium text-white">Source index</h2>
-            <p className="mt-3 text-sm text-white/45">
+          <div className="mt-20 border-t border-[#071009]/08 pt-12">
+            <h2 className="text-xl font-medium text-[#071009]">Source index</h2>
+            <p className="mt-3 text-sm text-[#071009]/50">
               Primary pages used across Water Atlas. Always prefer the live
               agency page for the latest wording and data products.
             </p>

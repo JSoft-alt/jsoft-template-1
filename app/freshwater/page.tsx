@@ -22,7 +22,7 @@ export default function FreshwaterPage() {
       />
       <div className="relative z-10 space-y-20 px-5 pb-24 md:px-8 md:pb-36">
         <div className="mx-auto max-w-6xl">
-          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-white/10">
+          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-[#071009]/10">
             <Image
               src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1600&q=80"
               alt="Mountain lake with clear water"
@@ -30,7 +30,7 @@ export default function FreshwaterPage() {
               className="object-cover"
               sizes="100vw"
             />
-            <div className="absolute inset-0 bg-[#061018]/30" />
+            <div className="absolute inset-0 bg-[#102818]/30" />
           </div>
           <Prose className="mt-12">
             <p>
@@ -43,8 +43,8 @@ export default function FreshwaterPage() {
         </div>
 
         <div className="mx-auto max-w-6xl">
-          <h2 className="mb-4 text-2xl font-medium text-white">Watersheds</h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-white/50">
+          <h2 className="mb-4 text-2xl font-medium text-[#071009]">Watersheds</h2>
+          <p className="max-w-2xl text-sm leading-relaxed text-[#071009]/55">
             A watershed is land that drains to a common outlet. Rain that falls
             inside the boundary contributes to the same river system—whether it
             runs off quickly or moves slowly underground.
@@ -75,21 +75,21 @@ export default function FreshwaterPage() {
                 stroke="oklch(0.7 0.1 220)"
                 strokeWidth="3"
               />
-              <text x="300" y="125" className="fill-cyan-100/60 text-[11px]">
+              <text x="300" y="125" className="fill-[#102818]/60 text-[11px]">
                 Main stem
               </text>
               <text x="70" y="90" className="fill-white/40 text-[10px]">
                 Tributaries
               </text>
             </svg>
-            <p className="mt-2 text-xs text-white/40">
+            <p className="mt-2 text-xs text-[#071009]/40">
               Schematic watershed—not a specific basin map.
             </p>
           </div>
         </div>
 
         <div className="mx-auto max-w-6xl">
-          <h2 className="mb-8 text-2xl font-medium text-white">
+          <h2 className="mb-8 text-2xl font-medium text-[#071009]">
             Groundwater and aquifers
           </h2>
           <AquiferDiagram />

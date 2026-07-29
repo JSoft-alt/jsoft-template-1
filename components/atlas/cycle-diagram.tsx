@@ -57,10 +57,10 @@ export function CycleDiagram() {
   return (
     <div>
       <div className="grid gap-6 lg:grid-cols-5">
-        <div className="relative aspect-square overflow-hidden rounded-2xl border border-cyan-200/15 bg-[#071018] lg:col-span-3">
+        <div className="relative aspect-square overflow-hidden rounded-2xl border border-[#071009]/12 bg-[#102818] lg:col-span-3">
           {/* Abstract basin + sky */}
-          <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-[#1a3a55]/80 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0a4a5c]/70 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-[#102818]/25 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#3d6b45]/50 to-transparent" />
           <svg
             viewBox="0 0 100 100"
             className="absolute inset-0 h-full w-full"
@@ -104,8 +104,8 @@ export function CycleDiagram() {
                 className={cn(
                   "absolute -translate-x-1/2 -translate-y-1/2 rounded-full border px-2.5 py-1 text-[11px] transition-colors",
                   on
-                    ? "border-cyan-200/50 bg-cyan-300/20 text-white"
-                    : "border-white/15 bg-black/40 text-white/70 hover:border-white/30"
+                    ? "border-[#102818]/40 bg-[#ffe779]/80 text-[#071009]"
+                    : "border-[#071009]/15 bg-white/70 text-[#071009]/70 hover:border-[#071009]/30"
                 )}
                 style={{ left: `${n.x}%`, top: `${n.y}%` }}
                 onMouseEnter={() => setActive(n.id)}
@@ -118,11 +118,11 @@ export function CycleDiagram() {
           })}
         </div>
         <div className="flex flex-col justify-center lg:col-span-2">
-          <p className="text-[11px] tracking-[0.16em] text-cyan-200/45 uppercase">
+          <p className="text-[11px] tracking-[0.16em] text-[#071009]/45 uppercase">
             Selected process
           </p>
-          <h3 className="mt-2 text-2xl font-medium text-white">{current.label}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-white/55">{current.body}</p>
+          <h3 className="mt-2 text-2xl font-medium text-[#071009]">{current.label}</h3>
+          <p className="mt-3 text-sm leading-relaxed text-[#071009]/60">{current.body}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {nodes.map((n) => (
               <li key={n.id}>
@@ -132,8 +132,8 @@ export function CycleDiagram() {
                   className={cn(
                     "rounded-full px-3 py-1 text-xs",
                     active === n.id
-                      ? "bg-white text-zinc-950"
-                      : "border border-white/12 text-white/50"
+                      ? "capsule-tab-active text-[#071009]"
+                      : "border border-[#071009]/12 text-[#071009]/55"
                   )}
                 >
                   {n.label}
@@ -175,7 +175,7 @@ export function DropJourney() {
   const [i, setI] = useState(0)
   return (
     <div>
-      <p className="mb-6 text-sm text-white/50">
+      <p className="mb-6 text-sm text-[#071009]/55">
         A simplified journey of one water molecule through the cycle. Real paths
         vary widely in time and place.
       </p>
@@ -188,22 +188,22 @@ export function DropJourney() {
             className={cn(
               "rounded-full px-3 py-1.5 text-xs",
               i === idx
-                ? "bg-teal-200 text-zinc-950"
-                : "border border-white/12 text-white/50"
+                ? "capsule-tab-active text-[#071009]"
+                : "border border-[#071009]/12 text-[#071009]/55"
             )}
           >
             {idx + 1}. {step.t}
           </button>
         ))}
       </div>
-      <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
-        <p className="text-xs text-white/35">
+      <div className="mt-6 rounded-2xl border border-[#071009]/08 bg-white/40 p-6">
+        <p className="text-xs text-[#071009]/35">
           Step {i + 1} of {DROP_JOURNEY.length}
         </p>
-        <h3 className="mt-2 text-xl font-medium text-white">
+        <h3 className="mt-2 text-xl font-medium text-[#071009]">
           {DROP_JOURNEY[i]!.t}
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-white/55">
+        <p className="mt-3 text-sm leading-relaxed text-[#071009]/60">
           {DROP_JOURNEY[i]!.d}
         </p>
       </div>

@@ -28,8 +28,9 @@ A coherent digital atlas/publication—not a component gallery, not an agency po
 ## Brand Commitments
 
 - Name: Water Atlas (by JSoft)
-- Visual: deep ocean navy, glacier/teal accents, fluid calm editorial craft
+- Visual: Mirelle motion-edit system — forest `#102818`, cream `#f4f1ea`, ink `#071009`, accent `#ffe779`, Plus Jakarta Sans, GSAP + Three.js aura (see DESIGN.md)
 - Voice: plain, scientific, non-alarmist
+- Layout: full-bleed (no framed pageShell border)
 
 ## Product Principles
 
