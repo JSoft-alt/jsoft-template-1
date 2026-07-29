@@ -4,7 +4,7 @@ import { LegalDoc } from "@/components/legal/legal-doc"
 
 export const metadata: Metadata = {
   title: "Terms",
-  description: "Terms for the Galaxy Home concept site.",
+  description: "Terms for Water Atlas.",
 }
 
 export default function TermsPage() {
@@ -12,20 +12,20 @@ export default function TermsPage() {
     <LegalDoc
       eyebrow="Legal"
       title="Terms"
-      description="Galaxy Home is a speculative product demonstration designed by JSoft. It is not a real real-estate or housing service."
+      description="Water Atlas is an educational demonstration by JSoft. It is not an official government publication."
       lastUpdated="July 28, 2026"
       sections={[
         {
-          heading: "Concept product",
-          body: "Worlds, homes, and journals are fictional places for exploring interface design. No real property is listed or sold.",
+          heading: "Educational use",
+          body: "Content summarizes public scientific and agency materials. Always verify figures on the linked primary pages.",
         },
         {
           heading: "Images",
-          body: "Photography is loaded from Unsplash under their license terms. Treatments (gradients, overlays) are applied in the product UI.",
+          body: "Photographs are from Unsplash under their license. Diagrams are original to this project.",
         },
         {
           heading: "Full terms",
-          body: "Add commercial terms if this concept is productized.",
+          body: "Add commercial terms if this project is productized.",
           placeholder: true,
         },
       ]}

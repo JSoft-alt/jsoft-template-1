@@ -1,169 +1,131 @@
-"use client"
-
-import { useGSAP } from "@gsap/react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Image from "next/image"
 import Link from "next/link"
-import { useRef } from "react"
 
+import { Cite } from "@/components/atlas/cite"
+import { WaterShareChart } from "@/components/atlas/water-charts"
 import { Hero } from "@/components/landing/hero"
 import { PageMood } from "@/components/layout/page-mood"
-import { worlds } from "@/lib/galaxy"
 
-gsap.registerPlugin(ScrollTrigger, useGSAP)
-
-function HomeInterest() {
-  return (
-    <section className="relative z-10 px-5 py-28 md:px-8 md:py-40">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="max-w-2xl text-[clamp(1.75rem,3.2vw,2.75rem)] font-medium leading-[1.12] tracking-tight text-white">
-          Three ways people use Galaxy Home
-        </h2>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.06] md:grid-cols-3">
-          {[
-            {
-              t: "Browse the map",
-              b: "Filter by climate and height. Open a world to see rooms, neighbors, and wind notes.",
-              href: "/explore",
-            },
-            {
-              t: "Read the journal",
-              b: "Short field notes on living above the weather—packing, paths, and quiet etiquette.",
-              href: "/journal",
-            },
-            {
-              t: "Draft a room",
-              b: "Pick shell, light, and view. Save a layout before you claim a permanent address.",
-              href: "/create",
-            },
-          ].map((item) => (
-            <Link
-              key={item.t}
-              href={item.href}
-              className="bg-[#0a101c] p-8 transition-colors hover:bg-[#0e1628] md:p-10"
-            >
-              <p className="text-lg font-medium text-white">{item.t}</p>
-              <p className="mt-3 text-sm leading-relaxed text-white/45">{item.b}</p>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function HomeDesire() {
-  const root = useRef<HTMLElement>(null)
-
-  useGSAP(
-    () => {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      if (reduce || !root.current) return
-      gsap.utils.toArray<HTMLElement>("[data-home-card]").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { scale: 0.92, opacity: 0.45 },
-          {
-            scale: 1,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 88%",
-              end: "top 52%",
-              scrub: true,
-            },
-          }
-        )
-      })
-    },
-    { scope: root }
-  )
-
-  const picks = worlds.slice(0, 3)
-
-  return (
-    <section ref={root} className="relative z-10 px-5 pb-28 md:px-8 md:pb-40">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-12 flex items-end justify-between gap-4">
-          <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-medium tracking-tight text-white">
-            Homes open this season
-          </h2>
-          <Link
-            href="/explore"
-            className="text-sm text-cyan-100/60 hover:text-cyan-100"
-          >
-            Full map
-          </Link>
-        </div>
-        <div className="grid gap-6 md:grid-cols-3">
-          {picks.map((w) => (
-            <Link
-              key={w.slug}
-              href={`/homes/${w.slug}`}
-              data-home-card
-              className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a101c]"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src={w.image}
-                  alt={w.imageAlt}
-                  fill
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070b14] via-transparent to-transparent" />
-                <div
-                  className="absolute inset-0 mix-blend-soft-light opacity-40"
-                  style={{ backgroundColor: w.accent }}
-                />
-              </div>
-              <div className="p-5">
-                <p className="text-lg font-medium text-white">{w.name}</p>
-                <p className="mt-1 text-sm text-white/45">
-                  {w.region} · {w.elevation}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function HomeCta() {
-  return (
-    <section className="relative z-10 px-5 pb-28 md:px-8 md:pb-36">
-      <div className="mx-auto max-w-xl text-center">
-        <h2 className="text-2xl font-medium tracking-tight text-white md:text-3xl">
-          Ready to claim a ledge?
-        </h2>
-        <p className="mt-4 text-sm text-white/50">
-          Start with a draft room, or open the map and save a few worlds first.
-        </p>
-        <Link
-          href="/create"
-          className="btn-dual mt-8 inline-flex h-12 items-center justify-center rounded-full bg-white px-8 text-sm font-medium text-zinc-950"
-        >
-          <span className="btn-dual-label">Begin a home</span>
-          <span className="btn-dual-clone" aria-hidden="true">
-            Begin a home
-          </span>
-        </Link>
-      </div>
-    </section>
-  )
-}
+const paths = [
+  {
+    href: "/cycle",
+    title: "The water cycle",
+    body: "How water moves between ocean, air, land, ice, and underground stores.",
+  },
+  {
+    href: "/oceans",
+    title: "Oceans",
+    body: "Currents, salinity, depth zones, tides, and the ocean’s climate role.",
+  },
+  {
+    href: "/freshwater",
+    title: "Freshwater",
+    body: "Rivers, lakes, glaciers, aquifers, and watersheds at human scale.",
+  },
+  {
+    href: "/climate",
+    title: "Water and climate",
+    body: "Sea level, heat storage, extremes, and how the cycle is shifting.",
+  },
+  {
+    href: "/people",
+    title: "Water and people",
+    body: "Drinking water, sanitation, agriculture, cities, and access.",
+  },
+  {
+    href: "/science",
+    title: "Science of water",
+    body: "Molecules, phases, density, and surface tension—drawn simply.",
+  },
+]
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <HomeInterest />
-      <HomeDesire />
-      <HomeCta />
+
+      <section className="relative z-10 px-5 py-24 md:px-8 md:py-36">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-medium tracking-tight text-white">
+                Most water is ocean; little is easily usable freshwater
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-white/50">
+                USGS inventories show oceans hold the vast majority of Earth’s
+                water. Freshwater is a small share, and much of it is locked in
+                ice and deep groundwater.
+              </p>
+              <Cite ids={["usgs-how-much"]} />
+            </div>
+            <WaterShareChart />
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 px-5 pb-24 md:px-8 md:pb-36">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-medium tracking-tight text-white">
+            Chapters
+          </h2>
+          <ol className="mt-12 divide-y divide-white/[0.07] border-y border-white/[0.07]">
+            {paths.map((p, i) => (
+              <li key={p.href}>
+                <Link
+                  href={p.href}
+                  className="group flex flex-col gap-2 py-7 sm:flex-row sm:items-baseline sm:gap-10"
+                >
+                  <span className="w-8 font-mono text-xs text-white/30">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="flex-1">
+                    <p className="text-lg font-medium text-white group-hover:text-cyan-50">
+                      {p.title}
+                    </p>
+                    <p className="mt-1 max-w-xl text-sm text-white/45">{p.body}</p>
+                  </div>
+                  <span className="text-sm text-white/30 group-hover:text-white/60">
+                    Open
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10 flex flex-wrap gap-4 text-sm">
+            <Link href="/library" className="text-cyan-100/70 hover:underline">
+              Reference library
+            </Link>
+            <Link href="/about" className="text-white/45 hover:text-white">
+              About & methods
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 px-5 pb-28 md:px-8 md:pb-40">
+        <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-cyan-200/10">
+          <div className="relative aspect-[21/9] min-h-[200px]">
+            <Image
+              src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1800&q=80"
+              alt="Calm lake reflecting sky and clouds"
+              fill
+              className="object-cover"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#061018] via-[#061018]/70 to-transparent" />
+            <div className="absolute inset-0 flex items-center p-8 md:p-12">
+              <div className="max-w-md">
+                <p className="text-sm text-white/80">
+                  The water cycle is powered mainly by the Sun and gravity. It
+                  has no true beginning or end—only pathways and storage times.
+                </p>
+                <Cite ids={["usgs-water-cycle", "nasa-water-cycle"]} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <PageMood mood="cobalt" />
     </>
   )

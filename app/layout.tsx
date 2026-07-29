@@ -1,15 +1,10 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono, Outfit } from "next/font/google"
+import { Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
 import { SiteShell } from "@/components/site-shell"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-})
 
 const geist = Geist({
   subsets: ["latin"],
@@ -23,15 +18,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Galaxy Home · by JSoft",
-    template: "%s · Galaxy Home",
+    default: "Water Atlas · by JSoft",
+    template: "%s · Water Atlas",
   },
   description:
-    "Galaxy Home is a calm product for finding and shaping a personal home among sky and space worlds. A concept by JSoft.",
+    "Water Atlas is an educational multi-page guide to the water cycle, oceans, freshwater, climate, people, and the science of water—with cited sources.",
   openGraph: {
-    title: "Galaxy Home · by JSoft",
+    title: "Water Atlas · by JSoft",
     description:
-      "Explore worlds, save homes, read field notes, and draft a room under the stars.",
+      "An editorial atlas of Earth’s water systems with interactive diagrams and primary-source citations.",
     type: "website",
   },
 }
@@ -44,12 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(
-        "dark antialiased",
-        outfit.variable,
-        geist.variable,
-        geistMono.variable
-      )}
+      className={cn("dark antialiased", geist.variable, geistMono.variable)}
       suppressHydrationWarning
     >
       <body className="min-h-svh bg-background font-sans text-foreground">

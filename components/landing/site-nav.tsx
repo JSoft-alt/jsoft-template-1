@@ -8,10 +8,13 @@ import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const links = [
-  { href: "/explore", label: "Explore" },
-  { href: "/journal", label: "Journal" },
-  { href: "/create", label: "Create" },
-  { href: "/account", label: "Account" },
+  { href: "/cycle", label: "Cycle" },
+  { href: "/oceans", label: "Oceans" },
+  { href: "/freshwater", label: "Freshwater" },
+  { href: "/climate", label: "Climate" },
+  { href: "/people", label: "People" },
+  { href: "/science", label: "Science" },
+  { href: "/library", label: "Library" },
 ]
 
 function isActive(pathname: string, href: string) {
@@ -39,20 +42,20 @@ export function SiteNav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 pt-5 md:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-4 md:px-6 md:pt-5">
         <Link
           href="/"
-          className="relative z-50 flex items-center gap-2.5 text-sm font-medium tracking-tight text-white"
+          className="relative z-50 flex shrink-0 items-center gap-2.5 text-sm font-medium tracking-tight text-white"
         >
           <span
             aria-hidden="true"
-            className="flex size-8 items-center justify-center rounded-full border border-cyan-300/25 bg-cyan-400/10"
+            className="flex size-8 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-400/10"
           >
-            <span className="size-2 rounded-full bg-gradient-to-br from-cyan-200 to-violet-300" />
+            <span className="size-2.5 rounded-full bg-gradient-to-br from-cyan-200 to-teal-400" />
           </span>
           <span>
-            Galaxy Home
-            <span className="ml-2 hidden text-[11px] font-normal text-white/35 sm:inline">
+            Water Atlas
+            <span className="ml-2 hidden text-[11px] font-normal text-white/35 lg:inline">
               by JSoft
             </span>
           </span>
@@ -60,10 +63,10 @@ export function SiteNav() {
 
         <nav
           className={cn(
-            "hidden items-center gap-1 rounded-full border px-1.5 py-1.5 transition-all duration-500 md:flex",
+            "hidden items-center gap-0.5 rounded-full border px-1 py-1 transition-all duration-500 xl:flex",
             scrolled
-              ? "border-white/10 bg-[#0a1020]/75 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl"
-              : "border-transparent bg-transparent"
+              ? "border-white/10 bg-[#061018]/80 backdrop-blur-xl"
+              : "border-transparent"
           )}
           aria-label="Primary"
         >
@@ -75,7 +78,7 @@ export function SiteNav() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm transition-colors",
+                  "rounded-full px-2.5 py-1.5 text-sm transition-colors",
                   active
                     ? "bg-white/[0.08] text-white"
                     : "text-white/55 hover:text-white"
@@ -89,17 +92,14 @@ export function SiteNav() {
 
         <div className="relative z-50 flex items-center gap-2">
           <Link
-            href="/create"
-            className="btn-dual hidden h-10 items-center rounded-full bg-white px-5 text-sm font-medium text-zinc-950 sm:inline-flex"
+            href="/about"
+            className="hidden text-sm text-white/50 hover:text-white sm:inline"
           >
-            <span className="btn-dual-label">Begin a home</span>
-            <span className="btn-dual-clone" aria-hidden="true">
-              Begin a home
-            </span>
+            About
           </Link>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -113,27 +113,27 @@ export function SiteNav() {
       <div
         id="mobile-nav"
         className={cn(
-          "fixed inset-0 z-40 bg-[#09090b]/96 backdrop-blur-2xl transition-opacity duration-300 md:hidden",
+          "fixed inset-0 z-40 bg-[#061018]/96 backdrop-blur-2xl transition-opacity duration-300 xl:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         )}
       >
-        <div className="flex h-full flex-col justify-center gap-1 px-8">
+        <div className="flex h-full flex-col justify-center gap-1 overflow-y-auto px-8 py-24">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="border-b border-white/[0.06] py-5 text-3xl font-medium tracking-tight text-white"
+              className="border-b border-white/[0.06] py-4 text-2xl font-medium text-white"
             >
               {link.label}
             </Link>
           ))}
           <Link
-            href="/create"
+            href="/about"
             onClick={() => setOpen(false)}
-            className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-white text-sm font-medium text-zinc-950"
+            className="border-b border-white/[0.06] py-4 text-2xl font-medium text-white/70"
           >
-            Begin a home
+            About
           </Link>
         </div>
       </div>

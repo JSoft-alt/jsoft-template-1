@@ -6,12 +6,10 @@ import Image from "next/image"
 import Link from "next/link"
 import { useRef } from "react"
 
+import { Cite } from "@/components/atlas/cite"
 import { HeroPixelField } from "@/components/landing/hero-pixel-field"
 
-/**
- * Artistic asymmetry hero (gpt-taste).
- * Product: Galaxy Home. Magnetic field + pixel signature preserved.
- */
+/** Artistic asymmetry hero — Water Atlas home */
 export function Hero() {
   const root = useRef<HTMLElement>(null)
 
@@ -22,14 +20,8 @@ export function Hero() {
       const ctx = gsap.context(() => {
         gsap.fromTo(
           "[data-hero-reveal]",
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            stagger: 0.1,
-            ease: "power3.out",
-          }
+          { opacity: 0, y: 26 },
+          { opacity: 1, y: 0, duration: 0.95, stagger: 0.09, ease: "power3.out" }
         )
       }, root)
       return () => ctx.revert()
@@ -49,71 +41,59 @@ export function Hero() {
         <div className="lg:col-span-6">
           <h1
             data-hero-reveal
-            className="max-w-xl text-[clamp(2.75rem,5vw,4.25rem)] font-medium leading-[1.05] tracking-tight text-white text-balance"
+            className="max-w-xl text-[clamp(2.5rem,5vw,4rem)] font-medium leading-[1.06] tracking-tight text-white text-balance"
           >
-            A quiet home among the stars
+            Earth’s water, mapped as a system
           </h1>
           <p
             data-hero-reveal
             className="mt-6 max-w-md text-base leading-relaxed text-white/55"
           >
-            Galaxy Home helps you find a place in the sky, save worlds you like,
-            and shape rooms that fit how you sleep, work, and watch the night.
+            Water Atlas is an educational guide to the water cycle, oceans,
+            freshwater, climate links, and how people use water—built with cited
+            sources and interactive diagrams.
           </p>
           <div
             data-hero-reveal
             className="mt-10 flex flex-col gap-3 sm:flex-row"
           >
             <Link
-              href="/explore"
+              href="/cycle"
               className="btn-dual inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-zinc-950"
             >
-              <span className="btn-dual-label">Explore worlds</span>
+              <span className="btn-dual-label">Start with the cycle</span>
               <span className="btn-dual-clone" aria-hidden="true">
-                Explore worlds
+                Start with the cycle
               </span>
             </Link>
             <Link
-              href="/create"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 px-7 text-sm font-medium text-white transition-colors hover:border-cyan-200/30 hover:bg-white/[0.04]"
+              href="/library"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 px-7 text-sm text-white hover:border-cyan-200/30"
             >
-              Shape your home
+              Open the library
             </Link>
           </div>
         </div>
 
-        <div data-hero-reveal className="relative lg:col-span-6">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 sm:aspect-[5/6] lg:ml-auto lg:max-w-md">
+        <div data-hero-reveal className="lg:col-span-6">
+          <div className="relative aspect-[5/6] overflow-hidden rounded-[1.75rem] border border-cyan-200/15 lg:ml-auto lg:max-w-md">
             <Image
-              src="https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1200&q=80"
-              alt="Aurora over a dark ridge"
+              src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1200&q=80"
+              alt="Deep blue ocean surface with gentle waves"
               fill
               priority
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 420px"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070b14] via-[#070b14]/35 to-transparent" />
-            <div className="absolute inset-0 bg-cyan-500/10 mix-blend-soft-light" />
-            <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
-              <p className="text-[11px] tracking-[0.18em] text-cyan-100/50 uppercase">
-                Featured world
+            <div className="absolute inset-0 bg-gradient-to-t from-[#061018] via-[#061018]/40 to-transparent" />
+            <div className="absolute inset-0 bg-cyan-600/15 mix-blend-soft-light" />
+            <div className="absolute bottom-0 p-6">
+              <p className="text-[11px] tracking-[0.16em] text-cyan-100/50 uppercase">
+                About 71% of Earth’s surface
               </p>
-              <p className="mt-2 text-xl font-medium text-white">Solstice Ledge</p>
-              <p className="mt-1 text-sm text-white/55">
-                Northern Arc · aurora climate · 41 km
-              </p>
-              <Link
-                href="/homes/solstice-ledge"
-                className="mt-4 inline-flex text-sm font-medium text-cyan-100/90 underline-offset-4 hover:underline"
-              >
-                Open this home
-              </Link>
+              <p className="mt-2 text-lg text-white">is ocean</p>
+              <Cite ids={["noaa-ocean-coverage"]} />
             </div>
-          </div>
-          {/* Soft overlapping plate */}
-          <div className="pointer-events-none absolute -bottom-4 -left-4 hidden w-40 rounded-2xl border border-white/10 bg-[#0c1220]/90 p-3 backdrop-blur-md sm:block lg:-left-8">
-            <p className="text-[10px] text-white/40">Your saves</p>
-            <p className="mt-1 text-sm text-white/80">3 worlds · 1 draft room</p>
           </div>
         </div>
       </div>

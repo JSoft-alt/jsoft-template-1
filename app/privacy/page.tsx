@@ -4,7 +4,7 @@ import { LegalDoc } from "@/components/legal/legal-doc"
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "Privacy notes for the Galaxy Home concept site.",
+  description: "Privacy notes for Water Atlas.",
 }
 
 export default function PrivacyPage() {
@@ -12,20 +12,20 @@ export default function PrivacyPage() {
     <LegalDoc
       eyebrow="Legal"
       title="Privacy"
-      description="Galaxy Home is a concept product. Saves, drafts, and forms stay in your browser unless a future version connects a backend."
+      description="Water Atlas is an educational demo. Interactive diagrams keep state in your browser. No water-utility accounts are collected here."
       lastUpdated="July 28, 2026"
       sections={[
         {
-          heading: "What this site stores",
-          body: "Interactive state (saved worlds, draft homes, toggles) is held in the current session in your browser. Charts and sample logs use demo data.",
+          heading: "Analytics and forms",
+          body: "This concept build does not implement account signup. Library search and diagram state are local to the session.",
         },
         {
-          heading: "Contact forms",
-          body: "If a contact form appears, it validates locally and does not transmit data in this concept build.",
+          heading: "External links",
+          body: "Citations open agency websites that have their own privacy policies.",
         },
         {
-          heading: "Production privacy",
-          body: "Replace this page with a full policy before any real user accounts or network collection.",
+          heading: "Production policy",
+          body: "Replace with a full privacy policy if analytics or accounts are added.",
           placeholder: true,
         },
       ]}

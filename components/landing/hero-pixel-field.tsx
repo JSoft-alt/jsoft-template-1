@@ -5,12 +5,7 @@ import { useEffect, useState } from "react"
 import { HeroMagneticField } from "@/components/landing/hero-magnetic-field"
 import { PixelCanvas } from "@/components/ui/pixel-canvas"
 
-/**
- * Combined hero atmosphere signature:
- * 1) Magnetic-field contour lines + cyan–violet bloom (pointer-reactive)
- * 2) Pixel canvas glow trail
- * Both pointer-events: none; reduced under prefers-reduced-motion.
- */
+/** Water-tinted pixel trail + bathymetric magnetic contours */
 export function HeroPixelField() {
   const [reducedMotion, setReducedMotion] = useState(false)
 
@@ -26,28 +21,24 @@ export function HeroPixelField() {
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-      >
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            background:
-              "radial-gradient(ellipse 60% 50% at 50% 40%, oklch(0.35 0.08 250 / 0.35), transparent 70%)",
-          }}
-        />
-      </div>
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 55% at 50% 40%, oklch(0.3 0.08 220 / 0.35), transparent 70%)",
+        }}
+      />
     )
   }
 
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      <div className="absolute inset-0 opacity-55">
+      <div className="absolute inset-0 opacity-45">
         <PixelCanvas
           className="h-full w-full"
-          gap={7}
-          speed={0.018}
+          gap={8}
+          speed={0.02}
           variant="glow"
-          colors={["#22d3ee", "#38bdf8", "#818cf8", "#a78bfa"]}
+          colors={["#67e8f9", "#2dd4bf", "#38bdf8", "#a5f3fc"]}
         />
       </div>
       <HeroMagneticField />
@@ -55,10 +46,9 @@ export function HeroPixelField() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 60% at 50% 42%, transparent 0%, transparent 35%, #09090b 90%)",
+            "radial-gradient(ellipse 70% 60% at 50% 42%, transparent 0%, transparent 40%, #061018 92%)",
         }}
       />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#09090b] to-transparent" />
     </div>
   )
 }

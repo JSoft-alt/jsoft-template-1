@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react"
 
 /**
- * Signature JSoft magnetic-field / iron-filings layer.
- * Pointer-reactive contours + cyan–violet bloom. pointer-events: none.
+ * Hero signature reinterpreted as bathymetric / current contours + soft bloom.
+ * pointer-events: none; respects prefers-reduced-motion via host handlers.
  */
 export function HeroMagneticField() {
   const fieldRef = useRef<HTMLDivElement>(null)
@@ -16,9 +16,7 @@ export function HeroMagneticField() {
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
 
-    const setIdle = () => {
-      field.style.setProperty("--field-opacity", "0")
-    }
+    const setIdle = () => field.style.setProperty("--field-opacity", "0")
 
     const onMove = (event: PointerEvent) => {
       if (reduceMotion.matches) {
@@ -26,7 +24,7 @@ export function HeroMagneticField() {
         return
       }
       const bounds = host.getBoundingClientRect()
-      if (bounds.width === 0 || bounds.height === 0) return
+      if (!bounds.width || !bounds.height) return
       const x = ((event.clientX - bounds.left) / bounds.width) * 100
       const y = ((event.clientY - bounds.top) / bounds.height) * 100
       field.style.setProperty("--field-x", `${x.toFixed(2)}%`)
@@ -34,24 +32,23 @@ export function HeroMagneticField() {
       field.style.setProperty("--field-opacity", "1")
     }
 
-    field.style.setProperty("--field-x", "50%")
-    field.style.setProperty("--field-y", "42%")
+    field.style.setProperty("--field-x", "55%")
+    field.style.setProperty("--field-y", "48%")
     setIdle()
 
     host.addEventListener("pointermove", onMove, { passive: true })
     host.addEventListener("pointerleave", setIdle)
     host.addEventListener("pointercancel", setIdle)
-
-    const onReduceChange = () => {
+    const onReduce = () => {
       if (reduceMotion.matches) setIdle()
     }
-    reduceMotion.addEventListener("change", onReduceChange)
+    reduceMotion.addEventListener("change", onReduce)
 
     return () => {
       host.removeEventListener("pointermove", onMove)
       host.removeEventListener("pointerleave", setIdle)
       host.removeEventListener("pointercancel", setIdle)
-      reduceMotion.removeEventListener("change", onReduceChange)
+      reduceMotion.removeEventListener("change", onReduce)
     }
   }, [])
 
