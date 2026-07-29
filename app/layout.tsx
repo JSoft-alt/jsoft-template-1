@@ -1,10 +1,15 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Outfit } from "next/font/google"
 
 import "./globals.css"
 import { SiteShell } from "@/components/site-shell"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+})
 
 const geist = Geist({
   subsets: ["latin"],
@@ -18,15 +23,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "JSoft — Design, build, and ship with intention",
-    template: "%s · JSoft",
+    default: "Galaxy Home · by JSoft",
+    template: "%s · Galaxy Home",
   },
   description:
-    "JSoft is a software development platform template for teams who care about craft. Waitlist demo included.",
+    "Galaxy Home is a calm product for finding and shaping a personal home among sky and space worlds. A concept by JSoft.",
   openGraph: {
-    title: "JSoft — Design, build, and ship with intention",
+    title: "Galaxy Home · by JSoft",
     description:
-      "A restrained software development platform template for product teams.",
+      "Explore worlds, save homes, read field notes, and draft a room under the stars.",
     type: "website",
   },
 }
@@ -39,7 +44,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("dark antialiased", geist.variable, geistMono.variable)}
+      className={cn(
+        "dark antialiased",
+        outfit.variable,
+        geist.variable,
+        geistMono.variable
+      )}
       suppressHydrationWarning
     >
       <body className="min-h-svh bg-background font-sans text-foreground">

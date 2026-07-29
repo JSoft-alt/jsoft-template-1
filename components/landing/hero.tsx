@@ -2,11 +2,16 @@
 
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
+import Image from "next/image"
 import Link from "next/link"
 import { useRef } from "react"
 
 import { HeroPixelField } from "@/components/landing/hero-pixel-field"
 
+/**
+ * Artistic asymmetry hero (gpt-taste).
+ * Product: Galaxy Home. Magnetic field + pixel signature preserved.
+ */
 export function Hero() {
   const root = useRef<HTMLElement>(null)
 
@@ -14,23 +19,19 @@ export function Hero() {
     () => {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       if (reduce || !root.current) return
-
       const ctx = gsap.context(() => {
         gsap.fromTo(
           "[data-hero-reveal]",
-          { opacity: 0, y: 28, filter: "blur(8px)" },
+          { opacity: 0, y: 28 },
           {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
-            duration: 1.05,
-            stagger: 0.12,
+            duration: 1,
+            stagger: 0.1,
             ease: "power3.out",
-            delay: 0.1,
           }
         )
       }, root)
-
       return () => ctx.revert()
     },
     { scope: root }
@@ -40,118 +41,79 @@ export function Hero() {
     <section
       ref={root}
       id="top"
-      className="relative z-10 flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pb-24 pt-32 md:px-8 md:pb-32 md:pt-36"
+      className="relative z-20 flex min-h-svh items-center overflow-hidden px-5 pb-24 pt-28 md:px-8 md:pb-32 md:pt-32"
     >
       <HeroPixelField />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-        <p
-          data-hero-reveal
-          className="mb-8 max-w-xl text-[13px] font-medium uppercase tracking-[0.22em] text-white/40"
-        >
-          Software development platform
-        </p>
-
-        <h1
-          data-hero-reveal
-          className="hero-headline max-w-6xl font-medium text-white text-balance"
-        >
-          Shape software with the calm of a studio.
-        </h1>
-
-        <p
-          data-hero-reveal
-          className="mt-8 max-w-2xl text-base leading-relaxed text-white/55 md:text-lg"
-        >
-          JSoft brings design, engineering, and release into one deliberate
-          workspace — so teams ship products that feel considered, not rushed.
-        </p>
-
-        <div
-          data-hero-reveal
-          className="mt-12 flex flex-col items-center gap-3 sm:flex-row sm:gap-4"
-        >
-          <Link
-            href="/waitlist"
-            className="btn-dual inline-flex h-12 min-w-[11.5rem] items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-zinc-950"
+      <div className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <h1
+            data-hero-reveal
+            className="max-w-xl text-[clamp(2.75rem,5vw,4.25rem)] font-medium leading-[1.05] tracking-tight text-white text-balance"
           >
-            <span className="btn-dual-label">Join the waitlist</span>
-            <span className="btn-dual-clone" aria-hidden="true">
-              Join the waitlist
-            </span>
-          </Link>
-          <Link
-            href="/platform"
-            className="inline-flex h-12 min-w-[11.5rem] items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-7 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-white/25 hover:bg-white/[0.06]"
+            A quiet home among the stars
+          </h1>
+          <p
+            data-hero-reveal
+            className="mt-6 max-w-md text-base leading-relaxed text-white/55"
           >
-            Explore the platform
-          </Link>
-        </div>
-      </div>
-
-      {/* Atmospheric product frame under CTAs */}
-      <div
-        data-hero-reveal
-        className="relative z-10 mt-20 w-full max-w-5xl md:mt-24"
-      >
-        <div className="glass-panel relative overflow-hidden rounded-2xl border border-cyan-200/[0.12] bg-[#10182c]/85 shadow-[0_0_0_1px_rgba(129,140,248,0.06),0_24px_80px_-32px_rgba(56,189,248,0.18)]">
-          <div className="glass-highlight absolute inset-0 z-10" />
-          <div className="flex items-center gap-2 border-b border-indigo-200/[0.08] px-4 py-3">
-            <span className="size-2 rounded-full bg-white/15" />
-            <span className="size-2 rounded-full bg-white/15" />
-            <span className="size-2 rounded-full bg-white/15" />
-            <span className="ml-3 font-mono text-[11px] tracking-wide text-white/35">
-              jsoft · workspace
-            </span>
+            Galaxy Home helps you find a place in the sky, save worlds you like,
+            and shape rooms that fit how you sleep, work, and watch the night.
+          </p>
+          <div
+            data-hero-reveal
+            className="mt-10 flex flex-col gap-3 sm:flex-row"
+          >
+            <Link
+              href="/explore"
+              className="btn-dual inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-zinc-950"
+            >
+              <span className="btn-dual-label">Explore worlds</span>
+              <span className="btn-dual-clone" aria-hidden="true">
+                Explore worlds
+              </span>
+            </Link>
+            <Link
+              href="/create"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 px-7 text-sm font-medium text-white transition-colors hover:border-cyan-200/30 hover:bg-white/[0.04]"
+            >
+              Shape your home
+            </Link>
           </div>
-          <div className="grid grid-cols-12 gap-px bg-indigo-300/[0.06]">
-            <div className="col-span-4 hidden min-h-[220px] bg-[#0d1629] p-5 md:block md:min-h-[280px]">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-white/30">
-                Spec
+        </div>
+
+        <div data-hero-reveal className="relative lg:col-span-6">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 sm:aspect-[5/6] lg:ml-auto lg:max-w-md">
+            <Image
+              src="https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1200&q=80"
+              alt="Aurora over a dark ridge"
+              fill
+              priority
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 420px"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070b14] via-[#070b14]/35 to-transparent" />
+            <div className="absolute inset-0 bg-cyan-500/10 mix-blend-soft-light" />
+            <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+              <p className="text-[11px] tracking-[0.18em] text-cyan-100/50 uppercase">
+                Featured world
               </p>
-              <ul className="mt-5 space-y-3">
-                {["Product brief", "Interface contracts", "Release notes"].map(
-                  (item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-3 text-sm text-white/55"
-                    >
-                      <span className="size-1.5 rounded-full bg-cyan-200/50" />
-                      {item}
-                    </li>
-                  )
-                )}
-              </ul>
+              <p className="mt-2 text-xl font-medium text-white">Solstice Ledge</p>
+              <p className="mt-1 text-sm text-white/55">
+                Northern Arc · aurora climate · 41 km
+              </p>
+              <Link
+                href="/homes/solstice-ledge"
+                className="mt-4 inline-flex text-sm font-medium text-cyan-100/90 underline-offset-4 hover:underline"
+              >
+                Open this home
+              </Link>
             </div>
-            <div className="col-span-12 min-h-[220px] bg-[#111b30] p-5 md:col-span-8 md:min-h-[280px]">
-              <div className="flex h-full flex-col justify-between">
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-white/30">
-                    Active stream
-                  </p>
-                  <p className="mt-4 max-w-md text-2xl font-medium tracking-tight text-white md:text-3xl">
-                    From intent to shipped — without the noise.
-                  </p>
-                </div>
-                <div className="mt-8 grid grid-cols-3 gap-3">
-                  {[
-                    { label: "Design", w: "72%" },
-                    { label: "Build", w: "54%" },
-                    { label: "Ship", w: "88%" },
-                  ].map((row) => (
-                    <div key={row.label} className="space-y-2">
-                      <p className="text-xs text-white/40">{row.label}</p>
-                      <div className="h-1 overflow-hidden rounded-full bg-white/[0.06]">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-cyan-300/90 via-indigo-300/85 to-violet-300/90"
-                          style={{ width: row.w }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+          </div>
+          {/* Soft overlapping plate */}
+          <div className="pointer-events-none absolute -bottom-4 -left-4 hidden w-40 rounded-2xl border border-white/10 bg-[#0c1220]/90 p-3 backdrop-blur-md sm:block lg:-left-8">
+            <p className="text-[10px] text-white/40">Your saves</p>
+            <p className="mt-1 text-sm text-white/80">3 worlds · 1 draft room</p>
           </div>
         </div>
       </div>

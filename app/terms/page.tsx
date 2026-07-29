@@ -4,53 +4,28 @@ import { LegalDoc } from "@/components/legal/legal-doc"
 
 export const metadata: Metadata = {
   title: "Terms",
-  description: "Terms of use template for the JSoft landing-page demo.",
+  description: "Terms for the Galaxy Home concept site.",
 }
 
 export default function TermsPage() {
   return (
     <LegalDoc
       eyebrow="Legal"
-      title="Terms of use"
-      description="A readable template terms page. Replace every marked placeholder with counsel-approved language before shipping a real product."
-      lastUpdated="July 26, 2026"
+      title="Terms"
+      description="Galaxy Home is a speculative product demonstration designed by JSoft. It is not a real real-estate or housing service."
+      lastUpdated="July 28, 2026"
       sections={[
         {
-          heading: "Acceptance",
-          body: "By accessing this demonstration site you agree to these template terms for evaluation purposes only. This is not an offer of a commercial service.",
+          heading: "Concept product",
+          body: "Worlds, homes, and journals are fictional places for exploring interface design. No real property is listed or sold.",
         },
         {
-          heading: "The service",
-          body: "Describe the product, who may use it, account requirements, and any eligibility restrictions for your real offering.",
-          placeholder: true,
+          heading: "Images",
+          body: "Photography is loaded from Unsplash under their license terms. Treatments (gradients, overlays) are applied in the product UI.",
         },
         {
-          heading: "Demo and template notice",
-          body: "JSoft waitlist interactions on this site are simulated. No contractual relationship is formed by submitting the demo form, and no data is transmitted to JSoft servers from this template.",
-        },
-        {
-          heading: "Acceptable use",
-          body: "Define prohibited conduct, abuse, reverse engineering limits, and any fair-use expectations for your platform.",
-          placeholder: true,
-        },
-        {
-          heading: "Intellectual property",
-          body: "State ownership of software, branding, and content, and the license (if any) granted to users.",
-          placeholder: true,
-        },
-        {
-          heading: "Disclaimers and liability",
-          body: "Include warranty disclaimers, limitation of liability, and indemnity language appropriate to your jurisdiction and product risk.",
-          placeholder: true,
-        },
-        {
-          heading: "Governing law",
-          body: "Specify governing law, venue, and dispute resolution process (arbitration, courts, etc.).",
-          placeholder: true,
-        },
-        {
-          heading: "Contact",
-          body: "Provide a legal contact email for terms-related questions.",
+          heading: "Full terms",
+          body: "Add commercial terms if this concept is productized.",
           placeholder: true,
         },
       ]}

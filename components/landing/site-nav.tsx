@@ -8,14 +8,13 @@ import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/platform", label: "Platform" },
-  { href: "/workflow", label: "Workflow" },
-  { href: "/waitlist", label: "Waitlist" },
+  { href: "/explore", label: "Explore" },
+  { href: "/journal", label: "Journal" },
+  { href: "/create", label: "Create" },
+  { href: "/account", label: "Account" },
 ]
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/"
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
@@ -25,7 +24,7 @@ export function SiteNav() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 20)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
@@ -40,25 +39,30 @@ export function SiteNav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 pt-5 md:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 pt-5 md:px-8">
         <Link
           href="/"
           className="relative z-50 flex items-center gap-2.5 text-sm font-medium tracking-tight text-white"
         >
           <span
             aria-hidden="true"
-            className="flex size-7 items-center justify-center rounded-md border border-white/10 bg-white/[0.04]"
+            className="flex size-8 items-center justify-center rounded-full border border-cyan-300/25 bg-cyan-400/10"
           >
-            <span className="block size-2 rounded-[2px] bg-white" />
+            <span className="size-2 rounded-full bg-gradient-to-br from-cyan-200 to-violet-300" />
           </span>
-          <span className="tracking-tight">JSoft</span>
+          <span>
+            Galaxy Home
+            <span className="ml-2 hidden text-[11px] font-normal text-white/35 sm:inline">
+              by JSoft
+            </span>
+          </span>
         </Link>
 
         <nav
           className={cn(
             "hidden items-center gap-1 rounded-full border px-1.5 py-1.5 transition-all duration-500 md:flex",
             scrolled
-              ? "border-white/10 bg-white/[0.04] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
+              ? "border-white/10 bg-[#0a1020]/75 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl"
               : "border-transparent bg-transparent"
           )}
           aria-label="Primary"
@@ -85,18 +89,17 @@ export function SiteNav() {
 
         <div className="relative z-50 flex items-center gap-2">
           <Link
-            href="/waitlist"
-            className="btn-dual hidden h-10 items-center rounded-full bg-white px-5 text-sm font-medium text-zinc-950 md:inline-flex"
+            href="/create"
+            className="btn-dual hidden h-10 items-center rounded-full bg-white px-5 text-sm font-medium text-zinc-950 sm:inline-flex"
           >
-            <span className="btn-dual-label">Join waitlist</span>
+            <span className="btn-dual-label">Begin a home</span>
             <span className="btn-dual-clone" aria-hidden="true">
-              Join waitlist
+              Begin a home
             </span>
           </Link>
-
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white backdrop-blur-md md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -110,34 +113,27 @@ export function SiteNav() {
       <div
         id="mobile-nav"
         className={cn(
-          "fixed inset-0 z-40 bg-[#0a1020]/95 backdrop-blur-2xl transition-opacity duration-300 md:hidden",
+          "fixed inset-0 z-40 bg-[#09090b]/96 backdrop-blur-2xl transition-opacity duration-300 md:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         )}
       >
-        <div className="flex h-full flex-col justify-center gap-2 px-8">
-          {links.map((link) => {
-            const active = isActive(pathname, link.href)
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "border-b border-white/[0.06] py-5 text-3xl font-medium tracking-tight transition-colors",
-                  active ? "text-white" : "text-white/70"
-                )}
-              >
-                {link.label}
-              </Link>
-            )
-          })}
+        <div className="flex h-full flex-col justify-center gap-1 px-8">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              className="border-b border-white/[0.06] py-5 text-3xl font-medium tracking-tight text-white"
+            >
+              {link.label}
+            </Link>
+          ))}
           <Link
-            href="/waitlist"
+            href="/create"
             onClick={() => setOpen(false)}
             className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-white text-sm font-medium text-zinc-950"
           >
-            Join waitlist
+            Begin a home
           </Link>
         </div>
       </div>

@@ -4,49 +4,28 @@ import { LegalDoc } from "@/components/legal/legal-doc"
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "Privacy policy template for the JSoft landing-page demo.",
+  description: "Privacy notes for the Galaxy Home concept site.",
 }
 
 export default function PrivacyPage() {
   return (
     <LegalDoc
       eyebrow="Legal"
-      title="Privacy policy"
-      description="A readable template privacy page. Replace every marked placeholder with counsel-approved language before shipping a real product."
-      lastUpdated="July 26, 2026"
+      title="Privacy"
+      description="Galaxy Home is a concept product. Saves, drafts, and forms stay in your browser unless a future version connects a backend."
+      lastUpdated="July 28, 2026"
       sections={[
         {
-          heading: "Overview",
-          body: "This site is a demonstration template for JSoft. The waitlist form does not transmit or store personal data. Browser-only validation and success states are simulated for design review.",
+          heading: "What this site stores",
+          body: "Interactive state (saved worlds, draft homes, toggles) is held in the current session in your browser. Charts and sample logs use demo data.",
         },
         {
-          heading: "Information we collect",
-          body: "Describe categories of personal data you collect (account, contact, usage, device). This template collects none via the demo waitlist.",
-          placeholder: true,
+          heading: "Contact forms",
+          body: "If a contact form appears, it validates locally and does not transmit data in this concept build.",
         },
         {
-          heading: "How we use information",
-          body: "Explain purposes such as providing the service, communications, security, and analytics — and the legal bases if applicable in your jurisdictions.",
-          placeholder: true,
-        },
-        {
-          heading: "Sharing and processors",
-          body: "List third parties (hosting, analytics, email) and the safeguards you apply when sharing data.",
-          placeholder: true,
-        },
-        {
-          heading: "Retention",
-          body: "State how long each category of data is retained and the criteria used to determine retention periods.",
-          placeholder: true,
-        },
-        {
-          heading: "Your rights",
-          body: "Document access, correction, deletion, portability, and opt-out rights available to users in your markets, plus how to exercise them.",
-          placeholder: true,
-        },
-        {
-          heading: "Contact",
-          body: "Provide a privacy contact email and mailing address for privacy inquiries and data subject requests.",
+          heading: "Production privacy",
+          body: "Replace this page with a full policy before any real user accounts or network collection.",
           placeholder: true,
         },
       ]}

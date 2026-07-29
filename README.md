@@ -1,36 +1,24 @@
-# JSoft Template
+# Galaxy Home · by JSoft
 
-A production-quality multi-page Next.js template for a software development platform waitlist — premium dark midnight-navy editorial design with restrained indigo/cyan illumination.
+Immersive product concept: discover and shape a personal home among sky-and-space worlds.
 
 ## Routes
 
-| Path | Description |
-|------|-------------|
-| `/` | Home landing page with pixel-canvas hero |
-| `/platform` | Workspace pillars + HTML/CSS product visual |
-| `/workflow` | Idea → plan → build → ship progression |
-| `/waitlist` | Focused demo waitlist (client-side only) |
-| `/privacy` | Template privacy policy |
-| `/terms` | Template terms of use |
+| Path | Purpose |
+|------|---------|
+| `/` | Product home + magnetic hero field |
+| `/explore` | Map, filters, save worlds |
+| `/homes/[slug]` | Home detail, activity, settings, inventory drawer |
+| `/journal` | Field notes index |
+| `/journal/[slug]` | Article |
+| `/create` | Draft home (shell, light, view) |
+| `/account` | Profile, notifications, sample usage charts |
+| `/privacy` · `/terms` | Legal |
 
 ## Stack
 
-- Next.js (App Router) + TypeScript
-- Tailwind CSS + shadcn/ui
-- GSAP (`@gsap/react`) for scroll motion
-- Componentry `PixelCanvas` hero interaction
-
-## Scripts
+Next.js, TypeScript, Tailwind, GSAP, Unsplash imagery.
 
 ```bash
-npm install
-npm run dev
-npm run lint
-npm run typecheck
-npm run build
+npm install && npm run dev
 ```
-
-## Notes
-
-- The waitlist form is a **local demo**: validation, loading, and success states run entirely in the browser. Nothing is transmitted.
-- Privacy and Terms pages include clearly marked **placeholder** sections for legal customization.
